@@ -1,5 +1,5 @@
 ﻿/*
- * Copyright (C) .NET Foundation and Contributors
+ * Copyright ⓒ .NET Foundation and Contributors
  *
  * All rights reserved.
  *

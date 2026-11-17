@@ -1,8 +1,8 @@
-<Project>
+﻿<Project>
     <PropertyGroup>
         <LangVersion>latest-all</LangVersion>
         <RestoreUseStaticGraphEvaluation>true</RestoreUseStaticGraphEvaluation>
-        <MinClientVersion>3.0</MinClientVersion>
+        <MinClientVersion>5.0</MinClientVersion>
         <MSBuildCopyContentTransitively>true</MSBuildCopyContentTransitively>
         <Features>$(Features);strict</Features>
         <AccelerateBuildsInVisualStudio>true</AccelerateBuildsInVisualStudio>
