@@ -27,8 +27,8 @@
 
     <ItemGroup Label="Common Packages">
         <PackageReference Include="BouncyCastle.Cryptography" Version="2.7.0" />
-        <PackageReference Include="itext" Version="9.8.0" />
-        <PackageReference Include="itext.bouncy-castle-adapter" Version="9.8.0" />
+        <PackageReference Include="itext" Version="9.8.1.1" />
+        <PackageReference Include="itext.bouncy-castle-adapter" Version="9.8.1.1" />
         <PackageReference Include="itext.pdfhtml" Version="6.3.4" />
         <PackageReference Include="Meziantou.Analyzer" Version="3.*">
             <PrivateAssets>all</PrivateAssets>
@@ -69,7 +69,7 @@
 
     <ItemGroup Condition=" '$(TargetFramework)' == 'net472' ">
         <PackageReference Include="System.Buffers" Version="4.6.1" />
-        <PackageReference Include="System.Diagnostics.DiagnosticSource" Version="10.0.14" />
+        <PackageReference Include="System.Diagnostics.DiagnosticSource" Version="11.0.0" />
         <PackageReference Include="System.Memory" Version="4.6.3" />
         <PackageReference Include="System.Numerics.Vectors" Version="4.6.1" />
         <PackageReference Include="System.Runtime.CompilerServices.Unsafe" Version="6.1.2" />
