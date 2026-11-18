@@ -1,6 +1,7 @@
 ﻿<Project>
     <PropertyGroup>
-        <LangVersion>latest-all</LangVersion>
+        <LangVersion>latest</LangVersion>
+        <AnalysisLevel>latest-all</AnalysisLevel>
         <RestoreUseStaticGraphEvaluation>true</RestoreUseStaticGraphEvaluation>
         <MinClientVersion>5.0</MinClientVersion>
         <MSBuildCopyContentTransitively>true</MSBuildCopyContentTransitively>
