@@ -1,0 +1,26 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>disable</ImplicitUsings>
+        <!-- CA1515: xUnit requires public test classes. -->
+        <NoWarn>$(NoWarn);CA1515</NoWarn>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="xunit.v3.mtp-v2" Version="4.0.3" />
+        <!-- The engine keeps iText private, so the tests reference it to run the engine and to inspect PDFs. -->
+        <PackageReference Include="itext" Version="$(ITextVersion)" />
+        <PackageReference Include="itext.bouncy-castle-adapter" Version="$(ITextVersion)" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\..\HtmlPdf.Engine\HtmlPdf.Engine.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <Compile Include="..\Shared\*.cs" LinkBase="Shared" />
+    </ItemGroup>
+
+</Project>
