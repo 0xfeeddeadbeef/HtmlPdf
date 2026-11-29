@@ -1,0 +1,79 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup Label="General Properties">
+        <TargetFrameworks>net11.0;net10.0;net9.0;net8.0;net472</TargetFrameworks>
+        <EnableDynamicLoading>true</EnableDynamicLoading>
+        <IsPackable>false</IsPackable>
+        <Version>3.13.0</Version>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>disable</ImplicitUsings>
+        <Description>Image-to-PDF engine of the HtmlPdf module. It and its dependencies are loaded in isolation from the Dependencies folder.</Description>
+        <NoWarn>$(NoWarn);IDE0130;NU1510</NoWarn>
+    </PropertyGroup>
+
+    <PropertyGroup Label="Output Layout">
+        <!-- The engine and all of its dependencies make up the module's Dependencies folder. -->
+        <OutDir>$(MSBuildThisFileDirectory)..\HtmlPdf\bin\$(Configuration)\$(TargetFramework)\Dependencies\</OutDir>
+    </PropertyGroup>
+
+    <!-- PrivateAssets keeps iText out of HtmlPdf.dll's compile references, so it cannot leak into the default load context. -->
+    <ItemGroup Label="Common Packages">
+        <PackageReference Include="BouncyCastle.Cryptography" Version="2.7.0" PrivateAssets="all" />
+        <PackageReference Include="itext" Version="$(ITextVersion)" PrivateAssets="all" />
+        <PackageReference Include="itext.bouncy-castle-adapter" Version="$(ITextVersion)" PrivateAssets="all" />
+        <PackageReference Include="Meziantou.Analyzer" Version="3.0.342">
+            <PrivateAssets>all</PrivateAssets>
+            <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
+        <PackageReference Include="SonarAnalyzer.CSharp" Version="10.37.0.15768">
+            <PrivateAssets>all</PrivateAssets>
+            <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
+    </ItemGroup>
+
+    <!-- Adding explicit Microsoft.Extensions.DependencyModel and Microsoft.Extensions.Logging to prevent their downgrade to 5.0.0 by itext.commons -->
+
+    <ItemGroup Condition=" '$(TargetFramework)' == 'net11.0' ">
+        <PackageReference Include="Microsoft.Extensions.DependencyModel" Version="11.0.0" />
+        <PackageReference Include="Microsoft.Extensions.Logging" Version="11.0.0" />
+        <PackageReference Include="System.Text.Encoding.CodePages" Version="11.0.0" PrivateAssets="all" />
+    </ItemGroup>
+
+    <ItemGroup Condition=" '$(TargetFramework)' == 'net10.0' ">
+        <PackageReference Include="Microsoft.Extensions.DependencyModel" Version="10.0.15" />
+        <PackageReference Include="Microsoft.Extensions.Logging" Version="10.0.15" />
+        <PackageReference Include="System.Text.Encoding.CodePages" Version="10.0.15" PrivateAssets="all" />
+    </ItemGroup>
+
+    <ItemGroup Condition=" '$(TargetFramework)' == 'net9.0' ">
+        <PackageReference Include="Microsoft.Extensions.DependencyModel" Version="10.0.15" />
+        <PackageReference Include="Microsoft.Extensions.Logging" Version="9.0.23" />
+        <PackageReference Include="System.Text.Encoding.CodePages" Version="9.0.23" PrivateAssets="all" />
+    </ItemGroup>
+
+    <ItemGroup Condition=" '$(TargetFramework)' == 'net8.0' ">
+        <PackageReference Include="Microsoft.Extensions.DependencyModel" Version="10.0.15" />
+        <PackageReference Include="Microsoft.Extensions.Logging" Version="8.0.1" />
+        <PackageReference Include="System.Text.Encoding.CodePages" Version="8.0.0" PrivateAssets="all" />
+    </ItemGroup>
+
+    <ItemGroup Condition=" '$(TargetFramework)' == 'net472' ">
+        <PackageReference Include="Microsoft.Extensions.DependencyModel" Version="11.0.0" />
+        <PackageReference Include="Microsoft.Extensions.Logging" Version="11.0.0" />
+        <PackageReference Include="System.Buffers" Version="4.6.1" PrivateAssets="all" />
+        <PackageReference Include="System.Diagnostics.DiagnosticSource" Version="11.0.0" PrivateAssets="all" />
+        <PackageReference Include="System.Memory" Version="4.6.3" PrivateAssets="all" />
+        <PackageReference Include="System.Numerics.Vectors" Version="4.6.1" PrivateAssets="all" />
+        <PackageReference Include="System.Runtime.CompilerServices.Unsafe" Version="6.1.2" PrivateAssets="all" />
+        <PackageReference Include="System.Threading.Tasks.Extensions" Version="4.6.3" PrivateAssets="all" />
+        <PackageReference Include="System.ValueTuple" Version="4.6.2" PrivateAssets="all" />
+    </ItemGroup>
+
+    <ItemGroup Label="Assembly Metadata">
+        <AssemblyAttribute Include="System.CLSCompliant">
+            <_Parameter1>false</_Parameter1>
+            <_Parameter1_IsLiteral>true</_Parameter1_IsLiteral>
+        </AssemblyAttribute>
+    </ItemGroup>
+
+</Project>

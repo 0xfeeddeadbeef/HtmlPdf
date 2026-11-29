@@ -6,7 +6,7 @@
     RootModule = 'HtmlPdf.dll'
 
     # Version number of this module.
-    ModuleVersion = '3.12.1'
+    ModuleVersion = '3.13.0'
 
     # ID used to uniquely identify this module
     GUID = '7405F222-3FEE-45AE-8E2E-1C2B41DDB827'
@@ -29,8 +29,17 @@
     # Minimum version of the Windows PowerShell engine required by this module
     PowerShellVersion = '5.1'
 
+    # Cmdlets to export from this module
+    CmdletsToExport = @('Out-Pdf')
+
     # Functions to export from this module (either specific ones as array @('name1','name2') or all '*')
-    FunctionsToExport = @('Out-Pdf')
+    FunctionsToExport = @()
+
+    # Aliases to export from this module
+    AliasesToExport = @()
+
+    # Variables to export from this module
+    VariablesToExport = @()
 
     # Private data to pass to the module specified in RootModule/ModuleToProcess.
     # This may also contain a PSData hashtable with additional module metadata used by PowerShell.

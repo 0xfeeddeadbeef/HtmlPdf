@@ -7,7 +7,7 @@
         <MSBuildCopyContentTransitively>true</MSBuildCopyContentTransitively>
         <Features>$(Features);strict</Features>
         <AccelerateBuildsInVisualStudio>true</AccelerateBuildsInVisualStudio>
-        <ProduceReferenceAssembly>true</ProduceReferenceAssembly>
+        <ProduceReferenceAssembly>false</ProduceReferenceAssembly>
         <Deterministic>true</Deterministic>
         <Copyright>&#169; Giorgi Chakhidze. All rights reserved.</Copyright>
         <Authors>george.chakhidze</Authors>
@@ -17,6 +17,12 @@
         <IsTrimmable>false</IsTrimmable>
         <DebugType>embedded</DebugType>
         <MSBuildEnableWorkloadResolver>false</MSBuildEnableWorkloadResolver>
+        <ITextVersion>9.8.1.1</ITextVersion>
+    </PropertyGroup>
+    <PropertyGroup Condition="$(MSBuildProjectName.EndsWith('.Tests'))">
+        <OutputType>Exe</OutputType>
+        <UseMicrosoftTestingPlatformRunner>true</UseMicrosoftTestingPlatformRunner>
+        <IsPackable>false</IsPackable>
     </PropertyGroup>
     <PropertyGroup Condition=" '$(GITHUB_ACTIONS)' == 'true' ">
         <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
