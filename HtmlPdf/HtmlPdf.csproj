@@ -6,7 +6,7 @@
         <EnableDynamicLoading>true</EnableDynamicLoading>
         <IncludeBuildOutput>true</IncludeBuildOutput>
         <IsPackable>false</IsPackable>
-        <Version>3.12.1</Version>
+        <Version>3.13.0</Version>
         <Nullable>enable</Nullable>
         <ImplicitUsings>disable</ImplicitUsings>
         <PackageLicenseExpression>AGPL-3.0-or-later</PackageLicenseExpression>

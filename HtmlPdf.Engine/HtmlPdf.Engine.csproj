@@ -4,7 +4,7 @@
         <TargetFrameworks>net11.0;net10.0;net9.0;net8.0;net472</TargetFrameworks>
         <EnableDynamicLoading>true</EnableDynamicLoading>
         <IsPackable>false</IsPackable>
-        <Version>3.12.1</Version>
+        <Version>3.13.0</Version>
         <Nullable>enable</Nullable>
         <ImplicitUsings>disable</ImplicitUsings>
         <Description>Image-to-PDF engine of the HtmlPdf module. It and its dependencies are loaded in isolation from the Dependencies folder.</Description>
