@@ -15,80 +15,32 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-#nullable disable
-
-#if NETFRAMEWORK
-
 namespace HtmlPdf;
 
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Reflection;
+using System.Threading;
 
 /// <summary>
-///   Load dependencies from module directory when running on .NET Framework.
+///   Makes HtmlPdf.Engine and its dependencies, which live in the module's Dependencies folder, loadable
+///   without exposing them to the rest of the PowerShell session. See <see cref="DependencyResolver"/>.
 /// </summary>
-/// <remarks>
-///   Assembly binding redirect in DLLs does not work, and we cant modify powershell.exe.config, this is the only way.
-/// </remarks>
 public sealed class ModuleInitializer : IModuleAssemblyInitializer, IModuleAssemblyCleanup
 {
-    private static readonly string s_modulePath = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
+    // The module can be imported into several runspaces of the same process.
+    private static int s_importCount;
 
     void IModuleAssemblyInitializer.OnImport()
     {
-        AppDomain.CurrentDomain.AssemblyResolve += OnAssemblyResolve;
+        if (Interlocked.Increment(ref s_importCount) == 1)
+        {
+            DependencyResolver.Register();
+        }
     }
 
     void IModuleAssemblyCleanup.OnRemove(PSModuleInfo psModuleInfo)
     {
-        AppDomain.CurrentDomain.AssemblyResolve -= OnAssemblyResolve;
+        if (Interlocked.Decrement(ref s_importCount) == 0)
+        {
+            DependencyResolver.Unregister();
+        }
     }
-
-    [SuppressMessage("Major Code Smell", "S3885:\"Assembly.Load\" should be used", Justification = "Sorry")]
-    private static Assembly OnAssemblyResolve(object sender, ResolveEventArgs args)
-    {
-        // Load assemblies from the module directory regardless of the requested versions:
-        var assemblyName = new AssemblyName(args.Name);
-        return s_localAssemblies.Contains(assemblyName.Name)
-            ? Assembly.LoadFrom(Path.Combine(s_modulePath, assemblyName.Name) + ".dll")
-            : null;
-    }
-
-    private static readonly HashSet<string> s_localAssemblies =
-    [
-        with(StringComparer.OrdinalIgnoreCase),
-        "BOUNCYCASTLE.CRYPTOGRAPHY",
-        "ITEXT.BARCODES",
-        "ITEXT.BOUNCY-CASTLE-ADAPTER",
-        "ITEXT.BOUNCY-CASTLE-CONNECTOR",
-        "ITEXT.COMMONS",
-        "ITEXT.FORMS",
-        "ITEXT.HTML2PDF",
-        "ITEXT.IO",
-        "ITEXT.KERNEL",
-        "ITEXT.LAYOUT",
-        "ITEXT.PDFA",
-        "ITEXT.PDFUA",
-        "ITEXT.SIGN",
-        "ITEXT.STYLEDXMLPARSER",
-        "ITEXT.SVG",
-        "MICROSOFT.BCL.ASYNCINTERFACES",
-        "MICROSOFT.EXTENSIONS.DEPENDENCYINJECTION",
-        "MICROSOFT.EXTENSIONS.DEPENDENCYINJECTION.ABSTRACTIONS",
-        "MICROSOFT.EXTENSIONS.LOGGING",
-        "MICROSOFT.EXTENSIONS.LOGGING.ABSTRACTIONS",
-        "MICROSOFT.EXTENSIONS.OPTIONS",
-        "MICROSOFT.EXTENSIONS.PRIMITIVES",
-        "NEWTONSOFT.JSON",
-        "SYSTEM.BUFFERS",
-        "SYSTEM.DIAGNOSTICS.DIAGNOSTICSOURCE",
-        "SYSTEM.MEMORY",
-        "SYSTEM.NUMERICS.VECTORS",
-        "SYSTEM.RUNTIME.COMPILERSERVICES.UNSAFE",
-        "SYSTEM.THREADING.TASKS.EXTENSIONS",
-    ];
 }
-
-#endif

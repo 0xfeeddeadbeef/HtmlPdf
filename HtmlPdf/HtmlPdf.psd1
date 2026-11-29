@@ -29,8 +29,17 @@
     # Minimum version of the Windows PowerShell engine required by this module
     PowerShellVersion = '5.1'
 
+    # Cmdlets to export from this module
+    CmdletsToExport = @('Out-Pdf')
+
     # Functions to export from this module (either specific ones as array @('name1','name2') or all '*')
-    FunctionsToExport = @('Out-Pdf')
+    FunctionsToExport = @()
+
+    # Aliases to export from this module
+    AliasesToExport = @()
+
+    # Variables to export from this module
+    VariablesToExport = @()
 
     # Private data to pass to the module specified in RootModule/ModuleToProcess.
     # This may also contain a PSData hashtable with additional module metadata used by PowerShell.
