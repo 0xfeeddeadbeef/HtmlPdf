@@ -1,5 +1,5 @@
 <Solution>
-  <Folder Name="/Meta/">
+  <Folder Name="/meta/">
     <File Path=".editorconfig" />
     <File Path=".gitattributes" />
     <File Path=".gitignore" />
@@ -8,5 +8,10 @@
     <File Path="License.txt" />
     <File Path="nuget.config" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/HtmlPdf.Engine.Tests/HtmlPdf.Engine.Tests.csproj" />
+    <Project Path="tests/PdfProbe/PdfProbe.csproj" />
+  </Folder>
+  <Project Path="HtmlPdf.Engine/HtmlPdf.Engine.csproj" />
   <Project Path="HtmlPdf/HtmlPdf.csproj" />
 </Solution>
